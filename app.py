@@ -25,9 +25,16 @@ def edit(id):
         db.commit()
         db.close()
         return redirect("/")
-    row = db.execute("SELECT * FROM applications WHERE id = ?", (id,)).fetchone()
+        q = request.args.get("q", "")             # search text
+    status = request.args.get("status", "")   # chosen filter
+    rows = db.execute("""SELECT * FROM applications
+        WHERE (company LIKE ? OR role LIKE ?) AND (? = '' OR status = ?)
+        ORDER BY date DESC""", (f"%{q}%", f"%{q}%", status, status)).fetchall()
+    counts = db.execute("""SELECT status, COUNT(*) AS total
+        FROM applications GROUP BY status""").fetchall()
     db.close()
-    return render_template("edit.html", a=row)
+    return render_template("index.html", applications=rows,
+                           counts=counts, q=q, status=status)
 def init_db():
     db = get_db()
     db.execute("""CREATE TABLE IF NOT EXISTS applications (

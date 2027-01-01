@@ -14,7 +14,23 @@
   <input name="date" type="date" required>
   <button>Add</button>
 </form>
+<p>
+  {% for c in counts %}
+    <b>{{ c.status }}:</b> {{ c.total }}
+  {% endfor %}
+</p>
 
+<form method="get">
+  <input name="q" placeholder="Search company or role" value="{{ q }}">
+  <select name="status">
+    <option value="">All</option>
+    {% for s in ["Applied", "Interview", "Selected", "Rejected"] %}
+      <option {% if s == status %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <button>Search</button>
+  <a href="/">Clear</a>
+</form>
 <ul>
   {% for a in applications %}
   <li>
