@@ -1,0 +1,22 @@
+<!doctype html>
+<title>Placement Tracker</title>
+<h1>Placement Application Tracker</h1>
+
+<form method="post">
+  <input name="company" placeholder="Company" required>
+  <input name="role" placeholder="Role" required>
+  <select name="status">
+    <option>Applied</option>
+    <option>Interview</option>
+    <option>Selected</option>
+    <option>Rejected</option>
+  </select>
+  <input name="date" type="date" required>
+  <button>Add</button>
+</form>
+
+<ul>
+  {% for a in applications %}
+    <li>{{ a.company }} | {{ a.role }} | {{ a.status }} | {{ a.date }}</li>
+  {% endfor %}
+</ul>
