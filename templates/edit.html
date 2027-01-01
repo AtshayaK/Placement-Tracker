@@ -1,0 +1,16 @@
+<!doctype html>
+<title>Edit Application</title>
+<h1>Edit Application</h1>
+
+<form method="post">
+  <input name="company" value="{{ a.company }}" required>
+  <input name="role" value="{{ a.role }}" required>
+  <select name="status">
+    {% for s in ["Applied", "Interview", "Selected", "Rejected"] %}
+      <option {% if s == a.status %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <input name="date" type="date" value="{{ a.date }}" required>
+  <button>Save</button>
+</form>
+<a href="/">Cancel</a>

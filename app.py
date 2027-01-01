@@ -7,7 +7,27 @@ def get_db():
     db = sqlite3.connect("tracker.db")
     db.row_factory = sqlite3.Row   # lets us use column names
     return db
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete(id):
+    db = get_db()
+    db.execute("DELETE FROM applications WHERE id = ?", (id,))
+    db.commit()
+    db.close()
+    return redirect("/")
 
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit(id):
+    db = get_db()
+    if request.method == "POST":
+        f = request.form
+        db.execute("UPDATE applications SET company=?, role=?, status=?, date=? WHERE id=?",
+                   (f["company"], f["role"], f["status"], f["date"], id))
+        db.commit()
+        db.close()
+        return redirect("/")
+    row = db.execute("SELECT * FROM applications WHERE id = ?", (id,)).fetchone()
+    db.close()
+    return render_template("edit.html", a=row)
 def init_db():
     db = get_db()
     db.execute("""CREATE TABLE IF NOT EXISTS applications (

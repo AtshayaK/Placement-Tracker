@@ -17,6 +17,13 @@
 
 <ul>
   {% for a in applications %}
-    <li>{{ a.company }} | {{ a.role }} | {{ a.status }} | {{ a.date }}</li>
+  <li>
+    {{ a.company }} | {{ a.role }} | {{ a.status }} | {{ a.date }}
+    <a href="/edit/{{ a.id }}">Edit</a>
+    <form method="post" action="/delete/{{ a.id }}" style="display:inline"
+      onsubmit="return confirm('Delete this entry?')">
+      <button>Delete</button>
+    </form>
+  </li>
   {% endfor %}
 </ul>
